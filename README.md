@@ -1,0 +1,87 @@
+![GetDoa](custom_components/getdoa/brand/logo@2x.png)
+
+[![GitHub Repo stars](https://img.shields.io/github/stars/zubir2k/homeassistant-getdoa?style=social)](https://github.com/zubir2k/homeassistant-getdoa/stargazers)
+[![hacs_badge](https://img.shields.io/badge/HACS-Integration-41BDF5.svg)](https://github.com/hacs/integration)
+![GitHub all releases](https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=Download%20Count&suffix=%20installs&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.getdoa.total)
+[![Buy](https://img.shields.io/badge/Belanja-Coffee-yellow.svg)](https://zubirco.de/buymecoffee)
+[![GitHub Release](https://img.shields.io/github/release/zubir2k/homeassistant-getdoa.svg)](https://github.com/zubir2k/homeassistant-getdoa/releases/)
+
+> [!Note]
+> Requires Home Assistant 2024.11 or newer. On Home Assistant 2026.11+ it installs from **Settings > Marketplace**.
+
+## Features
+
+- **Bilingual Daily Supplications (Doa):** Fetches authentic Islamic supplications from [GetDoa](https://getdoa.com/) with Arabic text, English & Bahasa Melayu meanings, references, and categories.
+- **Sensor & Refresh Button:** Provides `sensor.getdoa` (with full bilingual attributes) and `button.getdoa_refresh` plus `getdoa.refresh` service for on-demand or automation-driven rotation (e.g., at every 5 prayer times).
+- **Bundled Lovelace Card (`getdoa-card`):**
+  - Emerald-teal header with subtle Islamic geometric star watermark.
+  - Centered Arabic text rendered with bundled `Amiri` font.
+  - In-card **`EN | MS`** toggle pill and refresh button.
+  - Visual card editor (`ha-form`) and automatic Light/Dark mode support.
+
+## Installation
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=zubir2k&repository=homeassistant-getdoa&category=integration)
+
+1. Click the button above (or open HACS / **Settings > Marketplace**, add `https://github.com/zubir2k/homeassistant-getdoa` as a custom repository of type **Integration**, and download **GetDoa**).
+2. Restart Home Assistant.
+
+### Manual Installation
+
+Copy `custom_components/getdoa` into your Home Assistant `config/custom_components/` directory and restart Home Assistant.
+
+## Setup
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=getdoa)
+
+1. Go to **Settings > Devices & services > Add integration** and search for **GetDoa**.
+2. Choose your **Default language** (`English` or `Bahasa Melayu`) and **Rotation interval (hours)**.
+
+## Dashboard Card
+
+Add the **GetDoa Card** from the dashboard card picker, or use YAML:
+
+```yaml
+type: custom:getdoa-card
+entity: sensor.getdoa
+default_language: auto
+show_attribution: true
+```
+
+## Example Automation
+
+Rotate to a new Doa at every prayer time (using `esolat` or `islamic_prayer_times`):
+
+```yaml
+alias: Refresh GetDoa on Prayer Time
+trigger:
+  - platform: state
+    entity_id:
+      - sensor.fajr_prayer
+      - sensor.dhuhr_prayer
+      - sensor.asr_prayer
+      - sensor.maghrib_prayer
+      - sensor.isha_prayer
+action:
+  - action: getdoa.refresh
+```
+
+## 🗑️ Removal
+
+1. Go to **Settings > Devices & services**, open **GetDoa**, and select **Delete**.
+2. Remove **GetDoa** from HACS / Marketplace.
+3. Restart Home Assistant.
+
+## 🎖️ Credits & Attribution
+
+- Supplications & API provided by [GetDoa](https://getdoa.com/).
+- Powered by [`python-getdoa`](https://github.com/zubirjamal/python-getdoa).
+- Arabic typography uses the [Amiri](https://www.amirifont.org/) font (SIL Open Font License 1.1).
+
+## 📢 Join us
+
+Join the Malaysian Home Assistant community at [Home Assistant Malaysia](https://www.facebook.com/groups/homeassistantmalaysia).
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).

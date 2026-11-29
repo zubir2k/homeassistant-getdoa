@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tetapkan GetDoa",
+        "description": "Tetapkan bahasa dan sela masa pertukaran doa harian daripada getdoa.com.",
+        "data": {
+          "language": "Bahasa lalai",
+          "update_interval": "Sela masa pertukaran (jam)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tidak dapat menghubungi getdoa.com",
+      "unknown": "Ralat tidak dijangka"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pilihan GetDoa",
+        "data": {
+          "language": "Bahasa lalai",
+          "update_interval": "Sela masa pertukaran (jam)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "en": "English",
+        "ms": "Bahasa Melayu"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "getdoa": {
+        "name": "GetDoa"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Segarkan Doa"
+      }
+    }
+  },
+  "exceptions": {
+    "refresh_failed": {
+      "message": "Gagal menyegarkan Doa: {error}"
+    }
+  }
+}

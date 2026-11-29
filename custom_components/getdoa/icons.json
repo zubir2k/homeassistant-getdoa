@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "sensor": {
+      "getdoa": {
+        "default": "mdi:hands-pray"
+      }
+    },
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "icon": "mdi:refresh"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "domain": "getdoa",
+  "name": "GetDoa",
+  "codeowners": [
+    "@zubir2k"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/zubir2k/homeassistant-getdoa",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/zubir2k/homeassistant-getdoa/issues",
+  "loggers": [
+    "custom_components.getdoa",
+    "getdoa"
+  ],
+  "quality_scale": "bronze",
+  "requirements": [
+    "python-getdoa>=0.1.0"
+  ],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
