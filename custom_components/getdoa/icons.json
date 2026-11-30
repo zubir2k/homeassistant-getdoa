@@ -13,7 +13,7 @@
   },
   "services": {
     "refresh": {
-      "icon": "mdi:refresh"
+      "service": "mdi:refresh"
     }
   }
 }
