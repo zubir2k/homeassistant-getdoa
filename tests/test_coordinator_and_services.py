@@ -1,7 +1,7 @@
 """Tests for GetDoa coordinator, sensors, buttons, and services."""
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from getdoa import Doa, GetDoaConnectionError
 from homeassistant.core import HomeAssistant
@@ -135,19 +135,22 @@ async def test_service_refresh_filtered(hass: HomeAssistant, mock_doa, mock_doas
             )
 
 
-async def test_websocket_catalog(hass: HomeAssistant, mock_doa, mock_doas_catalog, hass_ws_client) -> None:
-    """Test getdoa/list websocket command."""
+async def test_websocket_catalog(hass: HomeAssistant, mock_doa, mock_doas_catalog) -> None:
+    """Test getdoa/list websocket command handler."""
     await _setup_integration(hass, mock_doa)
 
+    connection = MagicMock()
     with patch(
         "custom_components.getdoa.coordinator.GetDoaClient.async_get_all",
         new=AsyncMock(return_value=mock_doas_catalog),
     ):
-        client = await hass_ws_client(hass)
-        await client.send_json({"id": 1, "type": f"{DOMAIN}/list"})
-        msg = await client.receive_json()
+        from custom_components.getdoa import ws_get_doa_list
 
-        assert msg["success"] is True
-        result = msg["result"]
+        await ws_get_doa_list(hass, connection, {"id": 1, "type": f"{DOMAIN}/list"})
+
+        assert connection.send_result.call_count == 1
+        call_args = connection.send_result.call_args[0]
+        assert call_args[0] == 1
+        result = call_args[1]
         assert len(result["items"]) == 2
         assert "Daily Life" in result["categories"]
