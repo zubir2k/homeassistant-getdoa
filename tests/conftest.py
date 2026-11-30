@@ -51,8 +51,8 @@ if HAVE_HA_TEST:
         """The card needs real frontend/http; tests stub out the registration."""
         hass.config.components.update({"frontend", "http"})
         with (
-            patch("custom_components.getdoa.card_registration.async_register_card", AsyncMock()),
-            patch("custom_components.getdoa.card_registration.async_unregister_card", AsyncMock()),
+            patch("custom_components.getdoa.async_register_card", AsyncMock()),
+            patch("custom_components.getdoa.async_unregister_card", AsyncMock()),
         ):
             yield
 

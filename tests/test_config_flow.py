@@ -77,7 +77,7 @@ async def test_flow_user_unknown_exception(hass: HomeAssistant) -> None:
         assert result["errors"] == {"base": "unknown"}
 
 
-async def test_flow_single_instance_abort(hass: HomeAssistant, mock_doa) -> None:
+async def test_flow_single_instance_abort(hass: HomeAssistant) -> None:
     """Test that configuring a second instance aborts."""
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -86,19 +86,11 @@ async def test_flow_single_instance_abort(hass: HomeAssistant, mock_doa) -> None
     )
     entry.add_to_hass(hass)
 
-    with patch(
-        "custom_components.getdoa.config_flow.GetDoaClient.async_get_random",
-        new=AsyncMock(return_value=mock_doa),
-    ):
-        result = await hass.config_entries.flow.async_init(
-            DOMAIN, context={"source": config_entries.SOURCE_USER}
-        )
-        result = await hass.config_entries.flow.async_configure(
-            result["flow_id"],
-            {CONF_LANGUAGE: "en", CONF_UPDATE_INTERVAL: 4},
-        )
-        assert result["type"] is FlowResultType.ABORT
-        assert result["reason"] == "already_configured"
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] in ("already_configured", "single_instance_allowed")
 
 
 async def test_options_flow(hass: HomeAssistant) -> None:

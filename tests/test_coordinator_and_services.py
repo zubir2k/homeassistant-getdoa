@@ -107,7 +107,7 @@ async def test_button_press(hass: HomeAssistant, mock_doa) -> None:
 
 async def test_service_refresh_filtered(hass: HomeAssistant, mock_doa, mock_doas_catalog) -> None:
     """Test getdoa.refresh service with filters."""
-    await _setup_integration(hass, mock_doa)
+    entry = await _setup_integration(hass, mock_doa)
 
     with patch(
         "custom_components.getdoa.coordinator.GetDoaClient.async_get_all",
@@ -120,7 +120,9 @@ async def test_service_refresh_filtered(hass: HomeAssistant, mock_doa, mock_doas
             {"slug": "doa-selepas-makan"},
             blocking=True,
         )
-        sensor_state = hass.states.get("sensor.getdoa")
+        sensor_entity_id = er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_getdoa")
+        sensor_state = hass.states.get(sensor_entity_id)
+        assert sensor_state is not None
         assert sensor_state.attributes["slug"] == "doa-selepas-makan"
 
         # Refresh with non-matching filter raises HomeAssistantError
