@@ -1,6 +1,9 @@
 {
   "domain": "getdoa",
   "name": "GetDoa",
+  "categories": [
+    "productivity_information"
+  ],
   "codeowners": [
     "@zubir2k"
   ],
