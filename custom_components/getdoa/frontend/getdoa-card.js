@@ -3,7 +3,7 @@
  * Shipped and auto-loaded by the getdoa integration.
  * Content © GetDoa (getdoa.com). Amiri font: SIL Open Font License 1.1.
  */
-const CARD_VERSION = "0.2.1";
+const CARD_VERSION = "0.2.2";
 const BASE = new URL(".", import.meta.url).href;
 
 if (!document.getElementById("getdoa-font")) {
@@ -659,12 +659,20 @@ class GetDoaPictureCard extends HTMLElement {
           background: #1e8a74;
           color: #ffffff;
         }
-        .arabic-wrap {
+        .center-stack {
           position: relative;
           z-index: 1;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 12px;
+          padding: 8px 6px;
+        }
+        .arabic-wrap {
           text-align: center;
-          margin: 16px 0;
-          padding: 0 6px;
+          width: 100%;
         }
         .arabic {
           margin: 0;
@@ -696,10 +704,12 @@ class GetDoaPictureCard extends HTMLElement {
             <button class="lang-btn ${isMs ? "active" : ""}" id="pic-ms">MS</button>
           </div>
         </div>
-        <div class="arabic-wrap">
-          <p class="arabic" id="pic-ar">${esc(arabic)}</p>
+        <div class="center-stack">
+          <div class="arabic-wrap">
+            <p class="arabic" id="pic-ar">${esc(arabic)}</p>
+          </div>
+          <p class="translation" id="pic-tr">${esc(meaning)}</p>
         </div>
-        <p class="translation" id="pic-tr">${esc(meaning)}</p>
       </ha-card>
     `;
 
