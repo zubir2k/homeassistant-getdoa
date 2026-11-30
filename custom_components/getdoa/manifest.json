@@ -20,7 +20,7 @@
     "custom_components.getdoa",
     "getdoa"
   ],
-  "quality_scale": "bronze",
+  "quality_scale": "silver",
   "requirements": [
     "python-getdoa>=0.1.1"
   ],
