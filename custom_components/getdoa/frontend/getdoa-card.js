@@ -3,7 +3,7 @@
  * Shipped and auto-loaded by the getdoa integration.
  * Content © GetDoa (getdoa.com). Amiri font: SIL Open Font License 1.1.
  */
-const CARD_VERSION = "0.2.2";
+const CARD_VERSION = "0.2.3";
 const BASE = new URL(".", import.meta.url).href;
 
 if (!document.getElementById("getdoa-font")) {
@@ -124,16 +124,26 @@ class GetDoaCard extends HTMLElement {
     const slug = attrs.slug || "";
     const url = safeHttpUrl(attrs.url, "https://getdoa.com");
 
+    this.toggleAttribute("dark", isDark);
+
     this.shadowRoot.innerHTML = `
       <style>
         :host {
           display: block;
-          --gd-bg: ${isDark ? "#1c1f1e" : "#ffffff"};
-          --gd-ar-bg: ${isDark ? "#141817" : "#f6faf8"};
-          --gd-border: ${isDark ? "#2d3532" : "#e2ede9"};
-          --gd-text: ${isDark ? "#e6ecea" : "#1a2421"};
-          --gd-muted: ${isDark ? "#8ea39b" : "#647a72"};
-          --gd-accent: ${isDark ? "#5eead4" : "#1e8a74"};
+          --gd-bg: #ffffff;
+          --gd-ar-bg: #f6faf8;
+          --gd-border: #e2ede9;
+          --gd-text: #1a2421;
+          --gd-muted: #647a72;
+          --gd-accent: #1e8a74;
+        }
+        :host([dark]) {
+          --gd-bg: #1c1f1e;
+          --gd-ar-bg: #141817;
+          --gd-border: #2d3532;
+          --gd-text: #e6ecea;
+          --gd-muted: #8ea39b;
+          --gd-accent: #5eead4;
         }
         ha-card {
           overflow: hidden;
@@ -591,6 +601,9 @@ class GetDoaPictureCard extends HTMLElement {
     const arabic = d.content || "";
     const meaning = (isMs ? d.meaning_my : d.meaning_en) || "";
 
+    this.style.setProperty("--gd-scrim-top", `rgba(0, 0, 0, ${(op * 0.65) / 100})`);
+    this.style.setProperty("--gd-scrim-bot", `rgba(0, 0, 0, ${op / 100})`);
+
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; }
@@ -613,12 +626,12 @@ class GetDoaPictureCard extends HTMLElement {
           position: absolute;
           inset: 0;
           pointer-events: none;
-          background: linear-gradient(to bottom, rgba(0, 0, 0, ${(op * 0.65) / 100}), rgba(0, 0, 0, ${op / 100}));
+          background: linear-gradient(to bottom, var(--gd-scrim-top, rgba(0, 0, 0, 0.39)), var(--gd-scrim-bot, rgba(0, 0, 0, 0.6)));
         }
         .top-row {
           position: relative;
           z-index: 1;
-          display: ${showTitle || showSwitcher ? "flex" : "none"};
+          display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 10px;
@@ -630,13 +643,13 @@ class GetDoaPictureCard extends HTMLElement {
           letter-spacing: 0.02em;
           color: rgba(255, 255, 255, 0.95);
           text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
-          display: ${showTitle ? "block" : "none"};
+          display: block;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
         }
         .lang-toggle {
-          display: ${showSwitcher ? "inline-flex" : "none"};
+          display: inline-flex;
           margin-left: auto;
           background: rgba(0, 0, 0, 0.35);
           backdrop-filter: blur(4px);
@@ -694,12 +707,15 @@ class GetDoaPictureCard extends HTMLElement {
           color: rgba(255, 255, 255, 0.92);
           text-shadow: 0 1px 8px rgba(0, 0, 0, 0.82);
         }
+        .hidden {
+          display: none !important;
+        }
       </style>
       <ha-card id="pic-card">
         <div class="scrim"></div>
-        <div class="top-row">
-          <h3 class="title" id="pic-title">${esc(title)}</h3>
-          <div class="lang-toggle">
+        <div class="top-row ${showTitle || showSwitcher ? "" : "hidden"}">
+          <h3 class="title ${showTitle ? "" : "hidden"}" id="pic-title">${esc(title)}</h3>
+          <div class="lang-toggle ${showSwitcher ? "" : "hidden"}">
             <button class="lang-btn ${!isMs ? "active" : ""}" id="pic-en">EN</button>
             <button class="lang-btn ${isMs ? "active" : ""}" id="pic-ms">MS</button>
           </div>
