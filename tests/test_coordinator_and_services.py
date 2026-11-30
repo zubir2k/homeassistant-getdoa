@@ -146,7 +146,8 @@ async def test_websocket_catalog(hass: HomeAssistant, mock_doa, mock_doas_catalo
     ):
         from custom_components.getdoa import ws_get_doa_list
 
-        await ws_get_doa_list(hass, connection, {"id": 1, "type": f"{DOMAIN}/list"})
+        ws_get_doa_list(hass, connection, {"id": 1, "type": f"{DOMAIN}/list"})
+        await hass.async_block_till_done()
 
         assert connection.send_result.call_count == 1
         call_args = connection.send_result.call_args[0]
