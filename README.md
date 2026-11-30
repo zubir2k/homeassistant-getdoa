@@ -1,4 +1,4 @@
-![GetDoa](custom_components/getdoa/brand/logo@2x.png)
+![GetDoa](custom_components/getdoa/brand/logo.png)
 
 [![GitHub Repo stars](https://img.shields.io/github/stars/zubir2k/homeassistant-getdoa?style=social)](https://github.com/zubir2k/homeassistant-getdoa/stargazers)
 [![hacs_badge](https://img.shields.io/badge/HACS-Integration-41BDF5.svg)](https://github.com/hacs/integration)
@@ -75,7 +75,6 @@ action:
 ## 🎖️ Credits & Attribution
 
 - Supplications & API provided by [GetDoa](https://getdoa.com/).
-- Powered by [`python-getdoa`](https://github.com/zubirjamal/python-getdoa).
 - Arabic typography uses the [Amiri](https://www.amirifont.org/) font (SIL Open Font License 1.1).
 
 ## 📢 Join us
