@@ -13,11 +13,9 @@
 
 - **Bilingual Daily Supplications (Doa):** Fetches authentic Islamic supplications from [GetDoa](https://getdoa.com/) with Arabic text, English & Bahasa Melayu meanings, references, and categories.
 - **Sensor & Refresh Button:** Provides `sensor.getdoa` (with full bilingual attributes) and `button.getdoa_refresh` plus `getdoa.refresh` service for on-demand or automation-driven rotation (e.g., at every 5 prayer times).
-- **Bundled Lovelace Card (`getdoa-card`):**
-  - Emerald-teal header with subtle Islamic geometric star watermark.
-  - Centered Arabic text rendered with bundled `Amiri` font.
-  - In-card **`EN | MS`** toggle pill and refresh button.
-  - Visual card editor (`ha-form`) and automatic Light/Dark mode support.
+- **Bundled Lovelace Cards:**
+  - **`custom:getdoa-card`:** Emerald-teal header with official **Get Doa** icon, centered Arabic text (`Amiri` font), in-card **`EN | MS`** switcher, refresh button, Light/Dark theme support, and visual `ha-form` editor.
+  - **`custom:getdoa-picture-card`:** Atmospheric picture card displaying Title, centered Arabic, and Translation (`EN` / `MS`) over a custom background (HA Image Gallery or HTTPS/`/local/` URL) with live Doa search, category filtering, overlay darkness control, **Show title** toggle, and **Bilingual Switch (`EN | MS`) / English only / Bahasa Melayu only** modes.
 
 ## Installation
 

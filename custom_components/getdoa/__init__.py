@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import logging
+from typing import Any
 
+import voluptuous as vol
+
+from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
@@ -39,8 +43,35 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                     ) from err
 
     hass.services.async_register(DOMAIN, SERVICE_REFRESH, handle_refresh)
+    websocket_api.async_register_command(hass, ws_get_doa_list)
     await async_register_card(hass)
     return True
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/list"})
+@websocket_api.async_response
+async def ws_get_doa_list(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Return the full Doa catalog and sorted categories to the frontend."""
+    entries = [
+        e for e in hass.config_entries.async_entries(DOMAIN)
+        if e.state is ConfigEntryState.LOADED
+    ]
+    if not entries:
+        connection.send_error(msg["id"], "not_loaded", "GetDoa integration is not loaded")
+        return
+
+    try:
+        items = await entries[0].runtime_data.async_get_catalog()
+    except Exception as err:
+        connection.send_error(msg["id"], "fetch_failed", str(err))
+        return
+
+    categories = sorted({cat for item in items for cat in item.get("category_names", [])})
+    connection.send_result(msg["id"], {"items": items, "categories": categories})
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: GetDoaConfigEntry) -> bool:
