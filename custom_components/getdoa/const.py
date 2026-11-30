@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 DOMAIN: Final = "getdoa"
-VERSION: Final = "0.2.0"
+VERSION: Final = "0.2.1"
 
 BASE_URL: Final = "https://getdoa.com"
 ATTRIBUTION: Final = "Data provided by GetDoa (getdoa.com)"

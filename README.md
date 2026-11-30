@@ -61,6 +61,7 @@ type: custom:getdoa-picture-card
 entity: sensor.getdoa
 source_mode: entity
 bg_source: preset
+aspect_ratio: "16 / 10"
 overlay_opacity: 60
 show_title: true
 language_mode: switcher
@@ -68,7 +69,7 @@ language_mode: switcher
 
 ## Example Automation
 
-Rotate to a new Doa at every prayer time (using `esolat` or `islamic_prayer_times`):
+Rotate to a new Doa at every prayer time (optionally filtered by `category`, `slug`, or `search`):
 
 ```yaml
 alias: Refresh GetDoa on Prayer Time
@@ -82,6 +83,8 @@ trigger:
       - sensor.isha_prayer
 action:
   - action: getdoa.refresh
+    data:
+      category: "Amalan Harian"
 ```
 
 ## 🗑️ Removal

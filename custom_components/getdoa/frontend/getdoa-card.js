@@ -3,7 +3,7 @@
  * Shipped and auto-loaded by the getdoa integration.
  * Content © GetDoa (getdoa.com). Amiri font: SIL Open Font License 1.1.
  */
-const CARD_VERSION = "0.2.0";
+const CARD_VERSION = "0.2.1";
 const BASE = new URL(".", import.meta.url).href;
 
 if (!document.getElementById("getdoa-font")) {
@@ -396,6 +396,12 @@ if (!window.customCards.some((c) => c.type === "getdoa-card")) {
 }
 
 const PRESET_EMERALD_BG = "radial-gradient(circle at 25% 20%, #1d4d3e 0%, #0b241c 55%, #061510 100%)";
+const ALLOWED_RATIOS = {
+  "16 / 10": "16 / 10",
+  "4 / 3": "4 / 3",
+  "16 / 9": "16 / 9",
+  "1 / 1": "1 / 1",
+};
 
 class GetDoaPictureCard extends HTMLElement {
   static getStubConfig() {
@@ -403,6 +409,7 @@ class GetDoaPictureCard extends HTMLElement {
       entity: "sensor.getdoa",
       source_mode: "entity",
       bg_source: "preset",
+      aspect_ratio: "16 / 10",
       overlay_opacity: 60,
       show_title: true,
       language_mode: "switcher",
@@ -423,6 +430,7 @@ class GetDoaPictureCard extends HTMLElement {
       bg_source: "preset",
       bg_media: null,
       bg_url: "",
+      aspect_ratio: "16 / 10",
       overlay_opacity: 60,
       show_title: true,
       language_mode: "switcher",
@@ -526,6 +534,8 @@ class GetDoaPictureCard extends HTMLElement {
   _applyBackground() {
     const card = this.shadowRoot?.getElementById("pic-card");
     if (!card) return;
+    const ratio = ALLOWED_RATIOS[this._config?.aspect_ratio] || "16 / 10";
+    card.style.setProperty("--gd-aspect", ratio);
     const src = this._config?.bg_source || "preset";
     const candidate =
       src === "https"
@@ -537,6 +547,31 @@ class GetDoaPictureCard extends HTMLElement {
       card.style.backgroundImage = `url("${candidate.replace(/"/g, '\\"')}")`;
     } else {
       card.style.backgroundImage = PRESET_EMERALD_BG;
+    }
+  }
+
+  _fitText() {
+    const card = this.shadowRoot?.getElementById("pic-card");
+    const ar = this.shadowRoot?.getElementById("pic-ar");
+    const tr = this.shadowRoot?.getElementById("pic-tr");
+    const title = this.shadowRoot?.getElementById("pic-title");
+    if (!card || !ar || !tr || !card.clientHeight) return;
+
+    let arSize = 28;
+    let trSize = 14;
+    let titleSize = 14;
+    ar.style.fontSize = `${arSize}px`;
+    tr.style.fontSize = `${trSize}px`;
+    if (title) title.style.fontSize = `${titleSize}px`;
+
+    let guard = 24;
+    while (card.scrollHeight > card.clientHeight + 1 && arSize > 13 && guard-- > 0) {
+      arSize -= 1.5;
+      trSize = Math.max(10.5, trSize - 0.5);
+      titleSize = Math.max(11, titleSize - 0.3);
+      ar.style.fontSize = `${arSize}px`;
+      tr.style.fontSize = `${trSize}px`;
+      if (title) title.style.fontSize = `${titleSize}px`;
     }
   }
 
@@ -563,11 +598,12 @@ class GetDoaPictureCard extends HTMLElement {
           position: relative;
           overflow: hidden;
           border-radius: 16px;
-          min-height: 250px;
+          aspect-ratio: var(--gd-aspect, 16 / 10);
+          width: 100%;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          padding: 20px;
+          padding: 18px 20px;
           color: #ffffff;
           background-size: cover;
           background-position: center;
@@ -654,20 +690,25 @@ class GetDoaPictureCard extends HTMLElement {
       <ha-card id="pic-card">
         <div class="scrim"></div>
         <div class="top-row">
-          <h3 class="title">${esc(title)}</h3>
+          <h3 class="title" id="pic-title">${esc(title)}</h3>
           <div class="lang-toggle">
             <button class="lang-btn ${!isMs ? "active" : ""}" id="pic-en">EN</button>
             <button class="lang-btn ${isMs ? "active" : ""}" id="pic-ms">MS</button>
           </div>
         </div>
         <div class="arabic-wrap">
-          <p class="arabic">${esc(arabic)}</p>
+          <p class="arabic" id="pic-ar">${esc(arabic)}</p>
         </div>
-        <p class="translation">${esc(meaning)}</p>
+        <p class="translation" id="pic-tr">${esc(meaning)}</p>
       </ha-card>
     `;
 
     this._applyBackground();
+    requestAnimationFrame(() => this._fitText());
+    if (!this._resizeObserver) {
+      this._resizeObserver = new ResizeObserver(() => this._fitText());
+      this._resizeObserver.observe(this);
+    }
     this.shadowRoot.getElementById("pic-en")?.addEventListener("click", () => {
       this._lang = "en";
       this._render();
@@ -814,11 +855,16 @@ class GetDoaPictureCardEditor extends HTMLElement {
         </div>
         <div id="media-wrap" style="display:${bgSrc === "media" ? "block" : "none"}"></div>
 
-        <div class="row" style="align-items:center;">
-          <label class="chk">
-            <input id="ed-title" type="checkbox" ${cfg.show_title !== false ? "checked" : ""} />
-            <span>Show title</span>
-          </label>
+        <div class="row">
+          <div>
+            <label>Aspect Ratio</label>
+            <select id="ed-ratio">
+              <option value="16 / 10" ${(cfg.aspect_ratio || "16 / 10") === "16 / 10" ? "selected" : ""}>16:10 (Standard)</option>
+              <option value="4 / 3" ${cfg.aspect_ratio === "4 / 3" ? "selected" : ""}>4:3 (Classic)</option>
+              <option value="16 / 9" ${cfg.aspect_ratio === "16 / 9" ? "selected" : ""}>16:9 (Widescreen)</option>
+              <option value="1 / 1" ${cfg.aspect_ratio === "1 / 1" ? "selected" : ""}>1:1 (Square)</option>
+            </select>
+          </div>
           <div>
             <label>Language</label>
             <select id="ed-lang">
@@ -828,6 +874,11 @@ class GetDoaPictureCardEditor extends HTMLElement {
             </select>
           </div>
         </div>
+
+        <label class="chk">
+          <input id="ed-title" type="checkbox" ${cfg.show_title !== false ? "checked" : ""} />
+          <span>Show title</span>
+        </label>
       </div>
     `;
 
@@ -861,6 +912,7 @@ class GetDoaPictureCardEditor extends HTMLElement {
     this.shadowRoot.getElementById("ed-op")?.addEventListener("change", (e) => this._update({ overlay_opacity: Number(e.target.value) }));
     this.shadowRoot.getElementById("ed-url")?.addEventListener("change", (e) => this._update({ bg_url: e.target.value }));
     this.shadowRoot.getElementById("ed-title")?.addEventListener("change", (e) => this._update({ show_title: e.target.checked }));
+    this.shadowRoot.getElementById("ed-ratio")?.addEventListener("change", (e) => this._update({ aspect_ratio: e.target.value }));
     this.shadowRoot.getElementById("ed-lang")?.addEventListener("change", (e) => this._update({ language_mode: e.target.value }));
   }
 }

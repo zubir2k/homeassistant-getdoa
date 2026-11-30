@@ -49,7 +49,21 @@
   "services": {
     "refresh": {
       "name": "Refresh Doa",
-      "description": "Fetch a new random Doa from GetDoa immediately."
+      "description": "Fetch a new Doa from GetDoa immediately, optionally filtered by category, slug, or search keyword.",
+      "fields": {
+        "category": {
+          "name": "Category",
+          "description": "Optional category name (e.g., Tidur, Solat, Bacaan Pagi, Harta, Rezeki)."
+        },
+        "slug": {
+          "name": "Doa slug",
+          "description": "Optional specific Doa slug (e.g., doa-sebelum-tidur)."
+        },
+        "search": {
+          "name": "Search keyword",
+          "description": "Optional keyword to match in the Doa title or meaning."
+        }
+      }
     }
   },
   "exceptions": {

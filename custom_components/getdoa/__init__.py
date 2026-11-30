@@ -29,12 +29,24 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the integration's services and card once."""
 
     async def handle_refresh(call: ServiceCall) -> None:
-        """Fetch a new random Doa for every loaded entry."""
-        _LOGGER.debug("Manual GetDoa refresh requested")
+        """Fetch a new Doa (optionally filtered by category, slug, or search)."""
+        category = call.data.get("category")
+        slug = call.data.get("slug")
+        search = call.data.get("search")
+        _LOGGER.debug(
+            "Manual GetDoa refresh requested (category=%s, slug=%s, search=%s)",
+            category,
+            slug,
+            search,
+        )
         for entry in hass.config_entries.async_entries(DOMAIN):
             if entry.state is ConfigEntryState.LOADED:
                 try:
-                    await entry.runtime_data.async_refresh()
+                    await entry.runtime_data.async_refresh_filtered(
+                        category=category,
+                        slug=slug,
+                        search=search,
+                    )
                 except Exception as err:
                     raise HomeAssistantError(
                         translation_domain=DOMAIN,
@@ -42,7 +54,18 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                         translation_placeholders={"error": str(err)},
                     ) from err
 
-    hass.services.async_register(DOMAIN, SERVICE_REFRESH, handle_refresh)
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_REFRESH,
+        handle_refresh,
+        schema=vol.Schema(
+            {
+                vol.Optional("category"): cv.string,
+                vol.Optional("slug"): cv.string,
+                vol.Optional("search"): cv.string,
+            }
+        ),
+    )
     websocket_api.async_register_command(hass, ws_get_doa_list)
     await async_register_card(hass)
     return True

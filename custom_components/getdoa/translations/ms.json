@@ -49,7 +49,21 @@
   "services": {
     "refresh": {
       "name": "Segarkan Doa",
-      "description": "Muat turun doa rawak baharu daripada GetDoa serta-merta."
+      "description": "Muat turun doa baharu daripada GetDoa serta-merta, dengan pilihan tapisan kategori, slug atau kata kunci.",
+      "fields": {
+        "category": {
+          "name": "Kategori",
+          "description": "Nama kategori pilihan (cth: Tidur, Solat, Bacaan Pagi, Harta, Rezeki)."
+        },
+        "slug": {
+          "name": "Slug doa",
+          "description": "Slug doa khusus pilihan (cth: doa-sebelum-tidur)."
+        },
+        "search": {
+          "name": "Kata kunci carian",
+          "description": "Kata kunci pilihan untuk dipadankan pada tajuk atau maksud doa."
+        }
+      }
     }
   },
   "exceptions": {

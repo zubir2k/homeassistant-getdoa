@@ -1,3 +1,22 @@
 refresh:
   name: Refresh Doa
-  description: Fetch a new random Doa from GetDoa immediately.
+  description: Fetch a new Doa from GetDoa immediately, optionally filtered by category, slug, or search keyword.
+  fields:
+    category:
+      name: Category
+      description: Optional category name (e.g., Tidur, Solat, Bacaan Pagi, Harta, Rezeki).
+      example: "Tidur"
+      selector:
+        text:
+    slug:
+      name: Doa slug
+      description: Optional specific Doa slug (e.g., doa-sebelum-tidur).
+      example: "doa-sebelum-tidur"
+      selector:
+        text:
+    search:
+      name: Search keyword
+      description: Optional keyword to match in the Doa title or meaning.
+      example: "knowledge"
+      selector:
+        text:
