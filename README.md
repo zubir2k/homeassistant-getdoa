@@ -11,7 +11,7 @@
 
 ## Features
 
-- **Bilingual Daily Supplications (Doa):** Fetches authentic Islamic supplications from [GetDoa](https://getdoa.com/) with Arabic text, English & Bahasa Melayu meanings, references, and categories.
+- **Bilingual Daily Supplications (Doa):** Fetches authentic Islamic supplications from [GetDoa](https://getdoa.com?ref=GSUC97) with Arabic text, English & Bahasa Melayu meanings, references, and categories.
 - **Sensor & Refresh Button:** Provides `sensor.getdoa` (with full bilingual attributes) and `button.getdoa_refresh` plus `getdoa.refresh` service for on-demand or automation-driven rotation (e.g., at every 5 prayer times).
 - **Bundled Lovelace Cards:**
   - **`custom:getdoa-card`:** Emerald-teal header with official **Get Doa** icon, centered Arabic text (`Amiri` font), in-card **`EN | MS`** switcher, refresh button, Light/Dark theme support, and visual `ha-form` editor.
@@ -95,7 +95,7 @@ action:
 
 ## 🎖️ Credits & Attribution
 
-- Doa Supplications by [GetDoa](https://getdoa.com/).
+- Doa Supplications by [GetDoa](https://getdoa.com?ref=GSUC97).
 - Arabic typography uses the [Amiri](https://www.amirifont.org/) font (SIL Open Font License 1.1).
 
 ## 📢 Join us

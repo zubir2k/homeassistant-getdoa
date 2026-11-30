@@ -12,10 +12,10 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
     ATTRIBUTION,
-    BASE_URL,
     CONF_LANGUAGE,
     DEFAULT_LANGUAGE,
     DOMAIN,
+    REFERRAL_URL,
     STATE_MAX_LEN,
 )
 from .coordinator import GetDoaConfigEntry, GetDoaCoordinator
@@ -64,7 +64,7 @@ class GetDoaSensor(CoordinatorEntity[GetDoaCoordinator], SensorEntity):
             name="GetDoa",
             manufacturer="GetDoa",
             entry_type=DeviceEntryType.SERVICE,
-            configuration_url=BASE_URL,
+            configuration_url=REFERRAL_URL,
         )
 
     def _language(self) -> str:
@@ -103,5 +103,5 @@ class GetDoaSensor(CoordinatorEntity[GetDoaCoordinator], SensorEntity):
             "description_my": doa.description_my,
             "context_en": doa.context_en,
             "context_my": doa.context_my,
-            "url": f"{BASE_URL}/doa/{doa.slug}" if doa.slug else BASE_URL,
+            "url": REFERRAL_URL,
         }

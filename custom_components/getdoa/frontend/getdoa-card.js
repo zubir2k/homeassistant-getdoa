@@ -3,7 +3,7 @@
  * Shipped and auto-loaded by the getdoa integration.
  * Content © GetDoa (getdoa.com). Amiri font: SIL Open Font License 1.1.
  */
-const CARD_VERSION = "0.2.3";
+const CARD_VERSION = "0.2.5";
 const BASE = new URL(".", import.meta.url).href;
 
 if (!document.getElementById("getdoa-font")) {
@@ -122,7 +122,7 @@ class GetDoaCard extends HTMLElement {
     const categories = Array.isArray(attrs.category_names) ? attrs.category_names : [];
     const primaryCat = categories[0] || "";
     const slug = attrs.slug || "";
-    const url = safeHttpUrl(attrs.url, "https://getdoa.com");
+    const url = "https://getdoa.com?ref=GSUC97";
 
     this.toggleAttribute("dark", isDark);
 

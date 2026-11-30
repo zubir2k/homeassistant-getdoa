@@ -8,7 +8,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import BASE_URL, DOMAIN
+from .const import DOMAIN, REFERRAL_URL
 from .coordinator import GetDoaConfigEntry, GetDoaCoordinator
 
 PARALLEL_UPDATES = 0
@@ -39,7 +39,7 @@ class GetDoaRefreshButton(CoordinatorEntity[GetDoaCoordinator], ButtonEntity):
             name="GetDoa",
             manufacturer="GetDoa",
             entry_type=DeviceEntryType.SERVICE,
-            configuration_url=BASE_URL,
+            configuration_url=REFERRAL_URL,
         )
 
     async def async_press(self) -> None:

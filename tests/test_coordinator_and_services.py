@@ -70,7 +70,7 @@ async def test_setup_entities(hass: HomeAssistant, mock_doa) -> None:
     assert state.state == mock_doa.name_en
     assert state.attributes["meaning_en"] == mock_doa.meaning_en
     assert state.attributes["slug"] == mock_doa.slug
-    assert state.attributes["url"] == f"https://getdoa.com/doa/{mock_doa.slug}"
+    assert state.attributes["url"] == "https://getdoa.com?ref=GSUC97"
 
     button_entity_id = registry.async_get_entity_id("button", DOMAIN, f"{entry.entry_id}_refresh")
     assert button_entity_id is not None

@@ -3,10 +3,9 @@
     "step": {
       "user": {
         "title": "Tetapkan GetDoa",
-        "description": "Tetapkan bahasa dan sela masa pertukaran doa harian daripada getdoa.com.",
+        "description": "Tetapkan bahasa untuk doa harian daripada getdoa.com.",
         "data": {
-          "language": "Bahasa lalai",
-          "update_interval": "Sela masa pertukaran (jam)"
+          "language": "Bahasa lalai"
         }
       }
     },
@@ -20,8 +19,7 @@
       "init": {
         "title": "Pilihan GetDoa",
         "data": {
-          "language": "Bahasa lalai",
-          "update_interval": "Sela masa pertukaran (jam)"
+          "language": "Bahasa lalai"
         }
       }
     }
