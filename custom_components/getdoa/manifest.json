@@ -22,8 +22,8 @@
   ],
   "quality_scale": "bronze",
   "requirements": [
-    "python-getdoa>=0.1.0"
+    "python-getdoa>=0.1.1"
   ],
   "single_config_entry": true,
-  "version": "0.2.3"
+  "version": "0.2.4"
 }
