@@ -73,6 +73,9 @@ class GetDoaConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
+            await self.async_set_unique_id(DOMAIN)
+            self._abort_if_unique_id_configured()
+
             client = GetDoaClient(session=async_get_clientsession(self.hass))
             try:
                 await client.async_get_random()

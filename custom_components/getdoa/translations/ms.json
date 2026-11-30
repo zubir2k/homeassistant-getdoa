@@ -46,6 +46,12 @@
       }
     }
   },
+  "services": {
+    "refresh": {
+      "name": "Segarkan Doa",
+      "description": "Muat turun doa rawak baharu daripada GetDoa serta-merta."
+    }
+  },
   "exceptions": {
     "refresh_failed": {
       "message": "Gagal menyegarkan Doa: {error}"

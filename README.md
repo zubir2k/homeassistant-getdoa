@@ -35,7 +35,11 @@ Copy `custom_components/getdoa` into your Home Assistant `config/custom_componen
 1. Go to **Settings > Devices & services > Add integration** and search for **GetDoa**.
 2. Choose your **Default language** (`English` or `Bahasa Melayu`) and **Rotation interval (hours)**.
 
-## Dashboard Card
+## Dashboard Cards
+
+### GetDoa Card
+
+![GetDoa Card](docs/getdoa-card.png)
 
 Add the **GetDoa Card** from the dashboard card picker, or use YAML:
 
@@ -44,6 +48,22 @@ type: custom:getdoa-card
 entity: sensor.getdoa
 default_language: auto
 show_attribution: true
+```
+
+### GetDoa Picture Card
+
+![GetDoa Picture Card](docs/getdoa-picture-card.png)
+
+Add the **GetDoa Picture Card** from the dashboard card picker (supports **Search**, **Category**, **HA Image Gallery**, **HTTPS / `/local/` URL**, **Show title**, and **Bilingual Switch (`EN | MS`) / English only / Bahasa Melayu only**):
+
+```yaml
+type: custom:getdoa-picture-card
+entity: sensor.getdoa
+source_mode: entity
+bg_source: preset
+overlay_opacity: 60
+show_title: true
+language_mode: switcher
 ```
 
 ## Example Automation
@@ -73,6 +93,7 @@ action:
 ## 🎖️ Credits & Attribution
 
 - Supplications & API provided by [GetDoa](https://getdoa.com/).
+- Powered by [`python-getdoa`](https://github.com/zubirjamal/python-getdoa).
 - Arabic typography uses the [Amiri](https://www.amirifont.org/) font (SIL Open Font License 1.1).
 
 ## 📢 Join us

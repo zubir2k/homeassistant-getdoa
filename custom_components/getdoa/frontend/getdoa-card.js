@@ -16,6 +16,19 @@ if (!document.getElementById("getdoa-font")) {
 const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+function safeHttpUrl(raw, fallback = "") {
+  if (!raw) return fallback;
+  try {
+    const parsed = new URL(String(raw), window.location.origin);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.href;
+    }
+  } catch (_err) {
+    // Reject malformed URLs
+  }
+  return fallback;
+}
+
 class GetDoaCard extends HTMLElement {
   static getStubConfig() {
     return { entity: "sensor.getdoa" };
@@ -109,7 +122,7 @@ class GetDoaCard extends HTMLElement {
     const categories = Array.isArray(attrs.category_names) ? attrs.category_names : [];
     const primaryCat = categories[0] || "";
     const slug = attrs.slug || "";
-    const url = attrs.url || "https://getdoa.com";
+    const url = safeHttpUrl(attrs.url, "https://getdoa.com");
 
     this.shadowRoot.innerHTML = `
       <style>
@@ -514,10 +527,14 @@ class GetDoaPictureCard extends HTMLElement {
     const card = this.shadowRoot?.getElementById("pic-card");
     if (!card) return;
     const src = this._config?.bg_source || "preset";
-    if (src === "https" && this._config?.bg_url) {
-      card.style.backgroundImage = `url("${this._config.bg_url.replace(/"/g, '\\"')}")`;
-    } else if (src === "media" && this._resolvedMediaUrl) {
-      card.style.backgroundImage = `url("${this._resolvedMediaUrl.replace(/"/g, '\\"')}")`;
+    const candidate =
+      src === "https"
+        ? safeHttpUrl(this._config?.bg_url)
+        : src === "media"
+          ? safeHttpUrl(this._resolvedMediaUrl)
+          : "";
+    if (candidate) {
+      card.style.backgroundImage = `url("${candidate.replace(/"/g, '\\"')}")`;
     } else {
       card.style.backgroundImage = PRESET_EMERALD_BG;
     }

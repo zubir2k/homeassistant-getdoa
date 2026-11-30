@@ -46,6 +46,12 @@
       }
     }
   },
+  "services": {
+    "refresh": {
+      "name": "Refresh Doa",
+      "description": "Fetch a new random Doa from GetDoa immediately."
+    }
+  },
   "exceptions": {
     "refresh_failed": {
       "message": "Failed to refresh Doa: {error}"
