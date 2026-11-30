@@ -92,8 +92,7 @@ action:
 
 ## 🎖️ Credits & Attribution
 
-- Supplications & API provided by [GetDoa](https://getdoa.com/).
-- Powered by [`python-getdoa`](https://github.com/zubirjamal/python-getdoa).
+- Doa Supplications by [GetDoa](https://getdoa.com/).
 - Arabic typography uses the [Amiri](https://www.amirifont.org/) font (SIL Open Font License 1.1).
 
 ## 📢 Join us
