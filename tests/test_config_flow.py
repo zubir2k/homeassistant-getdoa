@@ -11,7 +11,6 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.getdoa.const import (
     CONF_LANGUAGE,
-    CONF_UPDATE_INTERVAL,
     DOMAIN,
 )
 
@@ -31,13 +30,12 @@ async def test_flow_user_success(hass: HomeAssistant, mock_doa) -> None:
 
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"],
-            {CONF_LANGUAGE: "ms", CONF_UPDATE_INTERVAL: 6},
+            {CONF_LANGUAGE: "ms"},
         )
         assert result["type"] is FlowResultType.CREATE_ENTRY
         assert result["title"] == "GetDoa"
         assert result["data"] == {
             CONF_LANGUAGE: "ms",
-            CONF_UPDATE_INTERVAL: 6,
         }
 
 
@@ -54,7 +52,7 @@ async def test_flow_user_cannot_connect(hass: HomeAssistant) -> None:
 
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"],
-            {CONF_LANGUAGE: "en", CONF_UPDATE_INTERVAL: 4},
+            {CONF_LANGUAGE: "en"},
         )
         assert result["type"] is FlowResultType.FORM
         assert result["errors"] == {"base": "cannot_connect"}
@@ -71,7 +69,7 @@ async def test_flow_user_unknown_exception(hass: HomeAssistant) -> None:
         )
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"],
-            {CONF_LANGUAGE: "en", CONF_UPDATE_INTERVAL: 4},
+            {CONF_LANGUAGE: "en"},
         )
         assert result["type"] is FlowResultType.FORM
         assert result["errors"] == {"base": "unknown"}
@@ -82,7 +80,7 @@ async def test_flow_single_instance_abort(hass: HomeAssistant) -> None:
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id=DOMAIN,
-        data={CONF_LANGUAGE: "en", CONF_UPDATE_INTERVAL: 4},
+        data={CONF_LANGUAGE: "en"},
     )
     entry.add_to_hass(hass)
 
@@ -94,11 +92,11 @@ async def test_flow_single_instance_abort(hass: HomeAssistant) -> None:
 
 
 async def test_options_flow(hass: HomeAssistant) -> None:
-    """Test options flow to update language and interval."""
+    """Test options flow to update language."""
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id=DOMAIN,
-        data={CONF_LANGUAGE: "en", CONF_UPDATE_INTERVAL: 4},
+        data={CONF_LANGUAGE: "en"},
     )
     entry.add_to_hass(hass)
 
@@ -108,10 +106,9 @@ async def test_options_flow(hass: HomeAssistant) -> None:
 
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
-        {CONF_LANGUAGE: "ms", CONF_UPDATE_INTERVAL: 8},
+        {CONF_LANGUAGE: "ms"},
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == {
         CONF_LANGUAGE: "ms",
-        CONF_UPDATE_INTERVAL: 8,
     }

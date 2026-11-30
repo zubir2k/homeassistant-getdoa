@@ -3,10 +3,9 @@
     "step": {
       "user": {
         "title": "Set up GetDoa",
-        "description": "Configure language and rotation interval for daily supplications from getdoa.com.",
+        "description": "Configure language for daily supplications from getdoa.com.",
         "data": {
-          "language": "Default language",
-          "update_interval": "Rotation interval (hours)"
+          "language": "Default language"
         }
       }
     },
@@ -20,8 +19,7 @@
       "init": {
         "title": "GetDoa Options",
         "data": {
-          "language": "Default language",
-          "update_interval": "Rotation interval (hours)"
+          "language": "Default language"
         }
       }
     }

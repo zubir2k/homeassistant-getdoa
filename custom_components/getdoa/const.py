@@ -14,7 +14,7 @@ CONF_LANGUAGE: Final = "language"
 CONF_UPDATE_INTERVAL: Final = "update_interval"
 
 DEFAULT_LANGUAGE: Final = "en"
-DEFAULT_UPDATE_HOURS: Final = 4
+DEFAULT_UPDATE_HOURS: Final = 6
 LANGUAGES: Final = ["en", "ms"]
 
 SERVICE_REFRESH: Final = "refresh"

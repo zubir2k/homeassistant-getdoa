@@ -15,7 +15,6 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
-    CONF_UPDATE_INTERVAL,
     DEFAULT_UPDATE_HOURS,
     DOMAIN,
 )
@@ -32,16 +31,12 @@ class GetDoaCoordinator(DataUpdateCoordinator[Doa]):
 
     def __init__(self, hass: HomeAssistant, entry: GetDoaConfigEntry) -> None:
         """Initialize the GetDoa coordinator."""
-        hours = entry.options.get(
-            CONF_UPDATE_INTERVAL,
-            entry.data.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_HOURS),
-        )
         super().__init__(
             hass,
             _LOGGER,
             config_entry=entry,
             name=DOMAIN,
-            update_interval=timedelta(hours=int(hours)),
+            update_interval=timedelta(hours=DEFAULT_UPDATE_HOURS),
         )
         self.client = GetDoaClient(session=async_get_clientsession(hass))
         self._catalog: list[dict[str, Any]] | None = None

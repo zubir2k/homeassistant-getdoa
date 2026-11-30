@@ -17,9 +17,6 @@ from homeassistant.config_entries import (
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
-    NumberSelector,
-    NumberSelectorConfig,
-    NumberSelectorMode,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
@@ -27,9 +24,7 @@ from homeassistant.helpers.selector import (
 
 from .const import (
     CONF_LANGUAGE,
-    CONF_UPDATE_INTERVAL,
     DEFAULT_LANGUAGE,
-    DEFAULT_UPDATE_HOURS,
     DOMAIN,
     LANGUAGES,
 )
@@ -37,7 +32,7 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 
-def _build_schema(language: str, hours: int) -> vol.Schema:
+def _build_schema(language: str) -> vol.Schema:
     """Build the config/options schema."""
     return vol.Schema(
         {
@@ -46,15 +41,6 @@ def _build_schema(language: str, hours: int) -> vol.Schema:
                     options=LANGUAGES,
                     translation_key="language",
                     mode=SelectSelectorMode.DROPDOWN,
-                )
-            ),
-            vol.Required(CONF_UPDATE_INTERVAL, default=hours): NumberSelector(
-                NumberSelectorConfig(
-                    min=1,
-                    max=24,
-                    step=1,
-                    unit_of_measurement="h",
-                    mode=NumberSelectorMode.BOX,
                 )
             ),
         }
@@ -89,13 +75,12 @@ class GetDoaConfigFlow(ConfigFlow, domain=DOMAIN):
                     title="GetDoa",
                     data={
                         CONF_LANGUAGE: user_input[CONF_LANGUAGE],
-                        CONF_UPDATE_INTERVAL: int(user_input[CONF_UPDATE_INTERVAL]),
                     },
                 )
 
         return self.async_show_form(
             step_id="user",
-            data_schema=_build_schema(DEFAULT_LANGUAGE, DEFAULT_UPDATE_HOURS),
+            data_schema=_build_schema(DEFAULT_LANGUAGE),
             errors=errors,
         )
 
@@ -118,7 +103,6 @@ class GetDoaOptionsFlow(OptionsFlow):
                 title="",
                 data={
                     CONF_LANGUAGE: user_input[CONF_LANGUAGE],
-                    CONF_UPDATE_INTERVAL: int(user_input[CONF_UPDATE_INTERVAL]),
                 },
             )
 
@@ -126,14 +110,8 @@ class GetDoaOptionsFlow(OptionsFlow):
             CONF_LANGUAGE,
             self.config_entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE),
         )
-        current_hours = int(
-            self.config_entry.options.get(
-                CONF_UPDATE_INTERVAL,
-                self.config_entry.data.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_HOURS),
-            )
-        )
 
         return self.async_show_form(
             step_id="init",
-            data_schema=_build_schema(current_lang, current_hours),
+            data_schema=_build_schema(current_lang),
         )

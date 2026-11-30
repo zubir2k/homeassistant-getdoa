@@ -12,7 +12,6 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.getdoa.const import (
     CONF_LANGUAGE,
-    CONF_UPDATE_INTERVAL,
     DOMAIN,
     SERVICE_REFRESH,
 )
@@ -44,7 +43,7 @@ async def _setup_integration(
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id=DOMAIN,
-        data={CONF_LANGUAGE: language, CONF_UPDATE_INTERVAL: 4},
+        data={CONF_LANGUAGE: language},
         title="GetDoa",
     )
     entry.add_to_hass(hass)
