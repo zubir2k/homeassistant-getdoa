@@ -3,7 +3,7 @@
  * Shipped and auto-loaded by the getdoa integration.
  * Content © GetDoa (getdoa.com). Amiri font: SIL Open Font License 1.1.
  */
-const CARD_VERSION = "0.2.5";
+const CARD_VERSION = "0.2.6";
 const BASE = new URL(".", import.meta.url).href;
 
 if (!document.getElementById("getdoa-font")) {
