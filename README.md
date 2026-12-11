@@ -1,6 +1,7 @@
 ![GetDoa](custom_components/getdoa/brand/logo.png)
 
 [![GitHub Repo stars](https://img.shields.io/github/stars/zubir2k/homeassistant-getdoa?style=social)](https://github.com/zubir2k/homeassistant-getdoa/stargazers)
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
 [![hacs_badge](https://img.shields.io/badge/HACS-Integration-41BDF5.svg)](https://github.com/hacs/integration)
 ![GitHub all releases](https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=Download%20Count&suffix=%20installs&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.getdoa.total)
 [![Buy](https://img.shields.io/badge/Belanja-Coffee-yellow.svg)](https://zubirco.de/buymecoffee)
@@ -33,7 +34,7 @@ Copy `custom_components/getdoa` into your Home Assistant `config/custom_componen
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=getdoa)
 
 1. Go to **Settings > Devices & services > Add integration** and search for **GetDoa**.
-2. Choose your **Default language** (`English` or `Bahasa Melayu`) and **Rotation interval (hours)**.
+2. Choose your **Default language** (`English` or `Bahasa Melayu`).
 
 ## Dashboard Cards
 
