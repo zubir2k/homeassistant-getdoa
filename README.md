@@ -1,4 +1,4 @@
-![GetDoa](custom_components/getdoa/brand/logo.png)
+![GetDoa](custom_components/getdoa/brand/logo@2x.png)
 
 [![GitHub Repo stars](https://img.shields.io/github/stars/zubir2k/homeassistant-getdoa?style=social)](https://github.com/zubir2k/homeassistant-getdoa/stargazers)
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
@@ -74,15 +74,15 @@ Rotate to a new Doa at every prayer time (optionally filtered by `category`, `sl
 
 ```yaml
 alias: Refresh GetDoa on Prayer Time
-trigger:
-  - platform: state
+triggers:
+  - trigger: state
     entity_id:
       - sensor.fajr_prayer
       - sensor.dhuhr_prayer
       - sensor.asr_prayer
       - sensor.maghrib_prayer
       - sensor.isha_prayer
-action:
+actions:
   - action: getdoa.refresh
     data:
       category: "Amalan Harian"
